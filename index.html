@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Музей Современного Искусства | MOMA</title>
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="/src/style.css">
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Иконка -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+    
+    <!-- Мета-теги -->
+    <meta name="description" content="Музей Современного Искусства. Выставки, экспонаты, мероприятия. Искусство XXI века.">
+    <meta name="keywords" content="музей, искусство, выставки, современное искусство, картины, скульптуры">
+</head>
+<body>
+    <!-- Навигация -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <span class="logo-icon">🏛️</span>
+                <span class="logo-text">MUSEUM</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#exhibitions">Выставки</a></li>
+                <li><a href="#collection">Коллекция</a></li>
+                <li><a href="#add-exhibition">Добавить выставку</a></li>
+                <li><a href="#events">Мероприятия</a></li>
+                <li><a href="#visit">Посетителям</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <h1 id="greeting">Музей Современного Искусства</h1>
+            <p class="hero-subtitle">Искусство, которое говорит с современностью</p>
+            <div class="hero-info">
+                <div class="info-item">
+                    <span class="info-icon">🕒</span>
+                    <span>10:00 - 20:00</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <span>Москва, ул. Искусств, 15</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🎨</span>
+                    <span>Современное искусство</span>
+                </div>
+            </div>
+            <button id="changeText" class="cta-button">Следующая выставка →</button>
+        </div>
+    </section>
+
+    <!-- Текущие выставки -->
+    <section id="exhibitions" class="section">
+        <h2 class="section-title">Текущие выставки</h2>
+        <div class="exhibitions-grid" id="exhibitionsGrid">
+            <!-- Выставки будут загружены через JS -->
+        </div>
+    </section>
+
+    <!-- Коллекция музея -->
+    <section id="collection" class="section dark-section">
+        <h2 class="section-title">Коллекция музея</h2>
+        <div class="collection-grid" id="collectionGrid">
+            <!-- Коллекция будет загружена через JS -->
+        </div>
+    </section>
+
+    <!-- Добавить новую выставку -->
+    <section id="add-exhibition" class="section">
+        <h2 class="section-title">Добавить новую выставку</h2>
+        <p class="section-subtitle">Предложите свою выставку для музея</p>
+        
+        <div class="add-exhibition-container">
+            <!-- Левая часть - форма -->
+            <div class="exhibition-form">
+                <form id="newExhibitionForm">
+                    <div class="form-group">
+                        <label for="exhibitionTitle">Название выставки *</label>
+                        <input type="text" id="exhibitionTitle" placeholder="Например: Абстрактные реальности" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exhibitionType">Тип выставки *</label>
+                        <select id="exhibitionType" required>
+                            <option value="">Выберите тип</option>
+                            <option value="painting">Живопись</option>
+                            <option value="sculpture">Скульптура</option>
+                            <option value="photography">Фотография</option>
+                            <option value="digital">Цифровое искусство</option>
+                            <option value="installation">Инсталляция</option>
+                            <option value="graphics">Графика</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exhibitionStart">Дата начала *</label>
+                            <input type="date" id="exhibitionStart" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="exhibitionEnd">Дата окончания *</label>
+                            <input type="date" id="exhibitionEnd" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exhibitionAuthor">Автор/Организатор *</label>
+                        <input type="text" id="exhibitionAuthor" placeholder="Ваше имя или название галереи" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exhibitionDescription">Описание выставки *</label>
+                        <textarea id="exhibitionDescription" placeholder="Опишите концепцию выставки, основные работы, идеи..." rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exhibitionEmail">Контактный email</label>
+                        <input type="email" id="exhibitionEmail" placeholder="Для обратной связи">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span id="btnText">Добавить выставку</span>
+                        <span id="loadingSpinner" style="display: none;">⌛ Добавление...</span>
+                    </button>
+                    
+                    <div id="successMessage" style="display: none; background: #4CAF50; color: white; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                        ✅ Выставка успешно добавлена!
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Правая часть - превью -->
+            <div class="exhibition-preview">
+                <h3>📋 Предпросмотр выставки</h3>
+                <div class="preview-card" id="exhibitionPreview">
+                    <div class="preview-icon">🖼️</div>
+                    <h4 class="preview-title">Название выставки</h4>
+                    <p class="preview-date">Даты проведения</p>
+                    <p class="preview-author">Автор</p>
+                    <p class="preview-desc">Описание выставки...</p>
+                    <span class="preview-tag">Тип</span>
+                </div>
+                
+                <div class="preview-info">
+                    <h4>📊 Статистика:</h4>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number" id="totalExhibitions">0</span>
+                            <span class="stat-label">Всего выставок</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="activeExhibitions">0</span>
+                            <span class="stat-label">Активные</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="pendingExhibitions">0</span>
+                            <span class="stat-label">Предложенные</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Предложенные выставки -->
+    <section id="proposed-exhibitions" class="section dark-section">
+        <h2 class="section-title">Предложенные выставки</h2>
+        <p class="section-subtitle">Выставки, добавленные пользователями</p>
+        
+        <div class="proposed-grid" id="proposedGrid">
+            <!-- Предложенные выставки будут загружены через JS -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">📭</div>
+                <h3>Пока нет предложенных выставок</h3>
+                <p>Будьте первым, кто добавит выставку!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мероприятия -->
+    <section id="events" class="section">
+        <h2 class="section-title">Ближайшие мероприятия</h2>
+        <div class="events-timeline">
+            <div class="event-item">
+                <div class="event-date">
+                    <span class="event-day">25</span>
+                    <span class="event-month">Май</span>
+                </div>
+                <div class="event-content">
+                    <h3>Лекция: "Искусство в эпоху AI"</h3>
+                    <p>19:00 | Лекционный зал</p>
+                    <p>Бесплатно по предварительной регистрации</p>
+                </div>
+            </div>
+            
+            <div class="event-item">
+                <div class="event-date">
+                    <span class="event-day">30</span>
+                    <span class="event-month">Май</span>
+                </div>
+                <div class="event-content">
+                    <h3>Мастер-класс по абстрактной живописи</h3>
+                    <p>15:00 | Мастерская 3</p>
+                    <p>2000₽, материалы включены</p>
+                </div>
+            </div>
+            
+            <div class="event-item">
+                <div class="event-date">
+                    <span class="event-day">5</span>
+                    <span class="event-month">Июнь</span>
+                </div>
+                <div class="event-content">
+                    <h3>Ночная экскурсия по музею</h3>
+                    <p>22:00 | Сбор у главного входа</p>
+                    <p>1500₽, только для взрослых</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Информация для посетителей -->
+    <section id="visit" class="section">
+        <h2 class="section-title">Информация для посетителей</h2>
+        <div class="visit-info">
+            <div class="info-card">
+                <div class="info-icon">🕒</div>
+                <h3>Часы работы</h3>
+                <p>Пн-Чт: 10:00-18:00</p>
+                <p>Пт-Вс: 10:00-20:00</p>
+                <p>Касса закрывается за час</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">💰</div>
+                <h3>Стоимость входа</h3>
+                <p>Взрослый: 1500₽</p>
+                <p>Студенческий: 800₽</p>
+                <p>Пенсионеры: 500₽</p>
+                <p>Дети до 7 лет: бесплатно</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🚇</div>
+                <h3>Как добраться</h3>
+                <p>Метро "Искусствоведческая"</p>
+                <p>Автобусы: 144, 256, 390</p>
+                <p>Парковка: 500₽/час</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Музей Современного Искусства</h3>
+                <p>Москва, ул. Искусств, 15</p>
+                <p>info@modernmuseum.ru</p>
+                <p>+7 (495) 123-45-67</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <div class="social-links">
+                    <a href="#">📘 Instagram</a>
+                    <a href="#">📷 Facebook</a>
+                    <a href="#">🎨 VK</a>
+                    <a href="#">📹 YouTube</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Добавить выставку</h3>
+                <p>Хотите предложить выставку?</p>
+                <p>Заполните форму выше →</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 Музей Современного Искусства. Все права защищены.</p>
+            <p id="footerTime">Сайт создан с использованием Vite</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
